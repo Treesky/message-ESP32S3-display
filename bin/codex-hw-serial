@@ -1,0 +1,6 @@
+#!/bin/bash
+
+set -euo pipefail
+
+project_dir="$(cd "$(dirname "$0")/.." && pwd)"
+exec node "$project_dir/src/main.js" serial "$@"

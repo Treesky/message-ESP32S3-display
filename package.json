@@ -1,0 +1,30 @@
+{
+  "name": "codex-hw",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hardware approval display and controller for Codex CLI and the Codex Mac App.",
+  "scripts": {
+    "build:native": "bash scripts/build-native.sh",
+    "hub": "node src/main.js hub",
+    "service": "node src/main.js service",
+    "serial": "node src/main.js serial",
+    "mock-device": "node src/main.js mock-device",
+    "status": "node src/main.js status",
+    "test": "node --test",
+    "check": "node --check src/*.js && bash -n bin/* scripts/*.sh",
+    "setup:user-hook": "node scripts/manage-user-hook.js install",
+    "remove:user-hook": "node scripts/manage-user-hook.js uninstall",
+    "setup:launch-agent": "node scripts/manage-launch-agent.js install",
+    "remove:launch-agent": "node scripts/manage-launch-agent.js uninstall",
+    "setup:accessibility": "node src/main.js accessibility --prompt",
+    "check:accessibility": "node src/main.js accessibility",
+    "setup:mac": "npm run setup:user-hook && npm run build:native && npm run setup:launch-agent && npm run setup:accessibility",
+    "firmware:build": "bash scripts/firmware-build.sh",
+    "firmware:upload": "bash scripts/firmware-upload.sh",
+    "hardware:smoke": "node scripts/hardware-smoke.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
